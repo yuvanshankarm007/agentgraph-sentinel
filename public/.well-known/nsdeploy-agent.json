@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "agentgraph_sentinel",
+  "front_man": "sentinel_orchestrator",
+  "available": false,
+  "reason": "Static CORS-enabled Open Agentic Web bundle; browser action bridge is exposed at ./bridge/action-bridge.html."
+}

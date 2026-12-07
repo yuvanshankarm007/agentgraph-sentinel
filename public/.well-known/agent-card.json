@@ -1,0 +1,36 @@
+{
+  "name": "AgentGraph Sentinel",
+  "description": "Tenet 1 Studio: bidirectional Neuro SAN HOCON <-> Google ADK/CrewAI/LangGraph compiler, MVP Profile 0.3 conformance auditor, ECDSA P-256 attestor, and sly_data security sentinel.",
+  "url": "./agentgraph_sentinel",
+  "version": "0.3.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "audit_network_json",
+      "name": "Audit MVP Profile 0.3 Network",
+      "description": "Detects cycles, dangling refs, prompt injections, demo_mode fabrication, and sly_data leaks."
+    },
+    {
+      "id": "transpile_agent_config",
+      "name": "Transpile Multi-Agent Config",
+      "description": "Converts Google ADK, CrewAI, LangGraph, or HOCON into resolved MVP Profile 0.3 JSON."
+    },
+    {
+      "id": "check_sly_data_isolation",
+      "name": "Verify sly_data Isolation",
+      "description": "Checks private context allow rules across origin boundaries."
+    }
+  ],
+  "openAgenticWeb": {
+    "profile": "mvp-0.3",
+    "manifest": "./agent-manifest.json",
+    "network": "./agentgraph_sentinel.network.json",
+    "front_man": "sentinel_orchestrator"
+  }
+}

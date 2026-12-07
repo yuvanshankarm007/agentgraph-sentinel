@@ -1,0 +1,25 @@
+{
+  "brand": "Cailville Commerce Arbiter (Peer)",
+  "networks": [
+    {
+      "name": "commerce_arbiter",
+      "front_man": "commerce_concierge",
+      "hocon": "./commerce_arbiter.network.json",
+      "description": "Independent peer arbiter for policy-bound buyer mandates, warranty audits, and deterministic quotes.",
+      "tags": ["commerce", "arbiter", "peer-fixture"]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://peer-router.example/v1",
+    "mock": true
+  },
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": []
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": false
+  }
+}

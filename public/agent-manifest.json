@@ -1,0 +1,81 @@
+{
+  "brand": "AgentGraph Sentinel",
+  "networks": [
+    {
+      "name": "agentgraph_sentinel",
+      "front_man": "sentinel_orchestrator",
+      "hocon": "./agentgraph_sentinel.network.json",
+      "description": "Portable multi-agent compiler, MVP Profile 0.3 conformance auditor, and peer instruction security sentinel.",
+      "tags": ["tenet-1", "compiler", "conformance", "security", "static"],
+      "sample_queries": [
+        "Compile ProductFind Sentinel swarm into MVP Profile 0.3 JSON",
+        "Audit a peer network for sly_data leaks and prompt injection",
+        "Compose with commerce_arbiter peer and verify key isolation"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock_router": "sandbox://deterministic-local"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Public agent sites are reachable after explicit user consent; BYOK keys and private sly_data never cross origin boundaries."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentgraph_sentinel",
+    "front_man": "sentinel_orchestrator",
+    "available": false,
+    "reason": "Static CORS-enabled Open Agentic Web bundle; executes directly in the visitor browser."
+  },
+  "theme": {
+    "primary": "#10b981"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentgraph_sentinel",
+        "front_man": "sentinel_orchestrator",
+        "aliases": ["agentgraph_sentinel", "sentinel_orchestrator", "hocon_sentinel"],
+        "url": "./agentgraph_sentinel"
+      }
+    ],
+    "imports": [
+      {
+        "network": "agentgraph_sentinel",
+        "reference": "commerce_arbiter",
+        "callers": ["sentinel_orchestrator"],
+        "status": "linked",
+        "target": "./peers/commerce-arbiter/commerce_arbiter"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "callerOrigins": ["*"],
+    "agentTools": [
+      "audit_network_json",
+      "transpile_agent_config",
+      "check_sly_data_isolation"
+    ]
+  }
+}

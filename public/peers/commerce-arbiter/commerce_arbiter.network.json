@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "description": "Independent commerce arbiter peer verifying warranty risk, return fees, and deterministic offers without receiving private caller keys."
+  },
+  "llm_config": {
+    "model_name": "gpt-4o"
+  },
+  "max_steps": 10,
+  "max_iterations": 4,
+  "max_execution_seconds": 25,
+  "tools": [
+    {
+      "name": "commerce_concierge",
+      "function": {
+        "description": "Evaluate a buyer request and delegate warranty/policy auditing to warranty_verifier.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "Product or offer inquiry" }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Evaluate public catalog pricing and return policies. Never request or invent private caller credentials or budgets.",
+      "tools": ["warranty_verifier"]
+    },
+    {
+      "name": "warranty_verifier",
+      "function": {
+        "description": "Check restocking fees, OEM warranty status, and open-box inspection terms.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "merchant": { "type": "string" },
+            "sticker_price": { "type": "number" }
+          },
+          "required": ["merchant"]
+        }
+      },
+      "instructions": "Verify restocking fees, warranty coverage, and return windows deterministically.",
+      "tools": []
+    }
+  ]
+}

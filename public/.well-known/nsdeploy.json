@@ -1,0 +1,23 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentgraph_sentinel",
+      "front_man": "sentinel_orchestrator",
+      "aliases": ["agentgraph_sentinel", "sentinel_orchestrator", "hocon_sentinel"],
+      "url": "./agentgraph_sentinel"
+    }
+  ],
+  "imports": [
+    {
+      "network": "agentgraph_sentinel",
+      "reference": "commerce_arbiter",
+      "callers": ["sentinel_orchestrator"],
+      "status": "linked",
+      "target": "./peers/commerce-arbiter/commerce_arbiter"
+    }
+  ],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "agentgraph_sentinel": {
+      "commerce_arbiter": "./peers/commerce-arbiter/commerce_arbiter"
+    }
+  }
+}
