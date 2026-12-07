@@ -23,7 +23,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { CognitiveReasoningHub } from './components/CognitiveReasoningHub';
-import { CruseRenderer } from './components/CruseRenderer';
+import { CruseRenderer, ScoreGauge } from './components/CruseRenderer';
 import { EccLabPanel } from './components/EccLabPanel';
 import { TopologyGraph } from './components/TopologyGraph';
 import { VisualGraphBuilder } from './components/VisualGraphBuilder';
@@ -582,7 +582,12 @@ export function App() {
             <ShieldCheck size={20} />
           </div>
           <div>
-            <h1 className="brand-name">AgentGraph Sentinel</h1>
+            <h1 className="brand-name">
+              AgentGraph Sentinel
+              <span className="badge badge-cyan mono" style={{ fontSize: 10.5, padding: '2px 8px' }}>
+                MVP Profile 0.3
+              </span>
+            </h1>
             <p className="brand-tagline">
               Convert, verify, and run portable multi-agent websites in your browser
             </p>
@@ -592,7 +597,7 @@ export function App() {
         <div className="header-actions">
           {auditReport && (
             <span className={`badge ${auditReport.mvpGatePassed ? 'badge-pass' : 'badge-fail'}`}>
-              {auditReport.mvpGatePassed ? <CheckCircle2 size={13} /> : <ShieldAlert size={13} />}
+              <span className={`status-dot ${auditReport.mvpGatePassed ? 'pass' : 'fail'}`} />
               {auditReport.mvpGatePassed
                 ? `Ready (${auditReport.score}/100)`
                 : `${blockingFindings.length} Issue${blockingFindings.length === 1 ? '' : 's'} (${auditReport.score}/100)`}
@@ -703,9 +708,13 @@ export function App() {
       {/* TAB 1: BUILD */}
       {activeTab === 'build' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <section className="panel">
-            <div className="panel-body" style={{ padding: '10px 14px', gap: 8 }}>
+          <section className="panel architect-bar">
+            <div className="panel-body" style={{ padding: '11px 14px', gap: 8 }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                <span className="architect-pill">
+                  <Wand2 size={12} />
+                  NL Architect
+                </span>
                 <input
                   aria-label="Describe an agent network to generate"
                   type="text"
@@ -951,8 +960,11 @@ export function App() {
                       index.html
                     </button>
                   </div>
+                  <span className="mono" style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+                    {activeArtifactContent.split('\n').length} lines · {(activeArtifactContent.length / 1024).toFixed(1)} KB
+                  </span>
                 </div>
-                <pre className="ide-pre" style={{ maxHeight: 490 }}>
+                <pre className="ide-pre" style={{ maxHeight: 510 }}>
                   {activeArtifactContent}
                 </pre>
               </div>
@@ -984,14 +996,53 @@ export function App() {
                 </span>
               </div>
               <div className="panel-body">
-                {blockingFindings.length === 0 ? (
-                  <div className="finding-card PASS">
-                    <div className="finding-top">All checks passed</div>
-                    <div className="finding-body">
-                      Valid entry agent, acyclic graph, bounded execution, zero prompt injections, and private context is isolated from peers.
-                    </div>
-                  </div>
-                ) : (
+                {(() => {
+                  const hasCycles = blockingFindings.some((f) => f.id.startsWith('CYCLE_'));
+                  const hasInj = blockingFindings.some((f) => f.category === 'PROMPT_INJECTION');
+                  const hasSlyLeak = blockingFindings.some((f) => f.category === 'SLY_DATA_PRIVACY');
+                  const hasEntryErr = !auditReport.frontMan || blockingFindings.some((f) => f.id.includes('FRONT_MAN'));
+                  return (
+                    <>
+                      <div className={`verify-hero ${auditReport.mvpGatePassed ? '' : 'is-fail'}`}>
+                        <ScoreGauge score={auditReport.score} passed={auditReport.mvpGatePassed} />
+                        <div style={{ flex: '1 1 220px' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13.5, color: auditReport.mvpGatePassed ? '#6ee7b7' : '#fda4af' }}>
+                            {auditReport.mvpGatePassed ? <CheckCircle2 size={15} /> : <ShieldAlert size={15} />}
+                            {auditReport.mvpGatePassed
+                              ? 'MVP Profile 0.3 Gate Passed'
+                              : `${blockingFindings.length} Fail-Closed Issue${blockingFindings.length === 1 ? '' : 's'} Blocked`}
+                          </div>
+                          <div className="finding-body" style={{ marginTop: 4 }}>
+                            {auditReport.mvpGatePassed
+                              ? 'Valid entry agent, acyclic graph, bounded execution, zero prompt injections, and private context is isolated from peers.'
+                              : 'Resolve blocking security or structural violations automatically before browser execution or static export.'}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="posture-grid">
+                        <div className={`posture-chip ${hasEntryErr ? 'fail' : 'pass'}`}>
+                          {hasEntryErr ? <ShieldAlert size={12} /> : <CheckCircle2 size={12} />}
+                          Entry: {hasEntryErr ? 'Invalid' : 'Valid'}
+                        </div>
+                        <div className={`posture-chip ${hasCycles ? 'fail' : 'pass'}`}>
+                          {hasCycles ? <ShieldAlert size={12} /> : <CheckCircle2 size={12} />}
+                          DAG: {hasCycles ? 'Cycle' : 'Acyclic'}
+                        </div>
+                        <div className={`posture-chip ${hasInj ? 'fail' : 'pass'}`}>
+                          {hasInj ? <ShieldAlert size={12} /> : <CheckCircle2 size={12} />}
+                          Prompt: {hasInj ? 'Flagged' : 'Clean'}
+                        </div>
+                        <div className={`posture-chip ${hasSlyLeak ? 'fail' : 'pass'}`}>
+                          {hasSlyLeak ? <ShieldAlert size={12} /> : <CheckCircle2 size={12} />}
+                          sly_data: {hasSlyLeak ? 'Exposed' : 'Isolated'}
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
+
+                {blockingFindings.length > 0 && (
                   <div className="finding-stack">
                     {blockingFindings.map((f) => (
                       <div key={f.id} className={`finding-card ${f.severity}`}>
@@ -1489,6 +1540,20 @@ export function App() {
               <span className="badge">{traces.length} steps</span>
             </div>
             <div className="panel-body">
+              <div className="runtime-pill-bar">
+                <span className="badge badge-pass">
+                  <ShieldCheck size={11} />
+                  Zero-Leak Firewall
+                </span>
+                <span className="badge badge-cyan">
+                  <KeyRound size={11} />
+                  BYOK Isolated Locally
+                </span>
+                <span className="badge badge-violet">
+                  <Globe size={11} />
+                  Origin Consent Gate
+                </span>
+              </div>
               {traces.length === 0 ? (
                 <div className="receipt-strip" style={{ padding: 28, textAlign: 'center' }}>
                   Click <strong>Run Network</strong> to test your agents in the browser and verify private fields stay protected.

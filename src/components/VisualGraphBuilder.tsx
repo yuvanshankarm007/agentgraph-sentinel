@@ -316,7 +316,7 @@ export function VisualGraphBuilder({ network, onApplyNetwork }: VisualGraphBuild
             </div>
           </div>
 
-          <div className="split-2">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div className="field">
               <label>Wire Peer Network URL</label>
               <div style={{ display: 'flex', gap: 6 }}>
@@ -334,19 +334,20 @@ export function VisualGraphBuilder({ network, onApplyNetwork }: VisualGraphBuild
 
             <div className="field">
               <label>Attach Grounded MCP Tool</label>
-              <div style={{ display: 'flex', gap: 6 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                 <input
                   type="text"
                   value={newMcpUrl}
                   onChange={(e) => setNewMcpUrl(e.target.value)}
                   placeholder="https://.../mcp"
+                  style={{ flex: '2 1 180px' }}
                 />
                 <input
                   type="text"
                   value={newMcpTool}
                   onChange={(e) => setNewMcpTool(e.target.value)}
                   placeholder="tool_name"
-                  style={{ maxWidth: 110 }}
+                  style={{ flex: '1 1 110px' }}
                 />
                 <button type="button" className="btn btn-xs" onClick={handleAddMcpTool}>
                   <Wrench size={12} />

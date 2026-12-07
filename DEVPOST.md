@@ -101,4 +101,4 @@ We built **AgentGraph Sentinel** so anyone can design, convert, cryptographicall
    ```bash
    python demo/merge_voiceover.py my_voiceover.wav
    ```
-   This outputs `demo/AgentGraph_Sentinel_Final_HumanVO.mp4` ready for YouTube/Vimeo upload.
+   This outputs `demo/AgentGraph_Sentinel_Human_Demo.mp4` ready for YouTube/Vimeo upload.
